@@ -1,121 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food Finder SG</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="page-shell">
-    <header class="hero">
-      <p class="eyebrow">Buona Vista • Holland Village • Singapore</p>
-      <h1>Food Finder SG</h1>
-      <p class="hero-text">
-        Pick your vibe and get 5 real restaurant ideas with direct Google Maps links.
-      </p>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Where To Makan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Buona Vista • Holland Village</p>
+          <h1>Find your next makan spot without overthinking it.</h1>
+          <p class="hero-description">
+            Pick your vibe and let the app surface real nearby places with Google Maps links.
+          </p>
 
-    <main class="main-layout">
-      <section class="card filter-card">
-        <h2>Choose your filters</h2>
-        <form id="food-form" class="filter-form">
-          <div class="field-group">
-            <label for="location">Location</label>
-            <select id="location" name="location" required>
-              <option value="">Select a location</option>
-              <option value="Buona Vista">Buona Vista</option>
-              <option value="Holland Village">Holland Village</option>
-              <option value="one-north">one-north</option>
-              <option value="Commonwealth">Commonwealth</option>
-            </select>
+          <div class="hero-badges">
+            <span class="badge">Real places</span>
+            <span class="badge">Maps links</span>
+            <span class="badge">Fast shortlist</span>
           </div>
-
-          <div class="field-group">
-            <label for="budget">Budget</label>
-            <select id="budget" name="budget" required>
-              <option value="">Select a budget</option>
-              <option value="cheap">Cheap / wallet-friendly</option>
-              <option value="mid-range">Mid-range</option>
-              <option value="splurge">Splurge / treat yourself</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label for="cuisine">Cuisine</label>
-            <select id="cuisine" name="cuisine" required>
-              <option value="">Select a cuisine</option>
-              <option value="Any">Any</option>
-              <option value="Japanese">Japanese</option>
-              <option value="Korean">Korean</option>
-              <option value="Chinese">Chinese</option>
-              <option value="Western">Western</option>
-              <option value="Italian">Italian</option>
-              <option value="Thai">Thai</option>
-              <option value="Indian">Indian</option>
-              <option value="Cafe">Cafe / brunch</option>
-              <option value="Local Singaporean">Local Singaporean</option>
-              <option value="Mexican">Mexican</option>
-              <option value="Vietnamese">Vietnamese</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label for="mood">Mood</label>
-            <select id="mood" name="mood" required>
-              <option value="">Select a mood</option>
-              <option value="quick meal">Quick meal</option>
-              <option value="comfort food">Comfort food</option>
-              <option value="date night">Date night</option>
-              <option value="catching up with friends">Catching up with friends</option>
-              <option value="healthy">Healthy</option>
-              <option value="late lunch">Late lunch</option>
-              <option value="cafe hopping">Cafe hopping</option>
-              <option value="solo meal">Solo meal</option>
-            </select>
-          </div>
-
-          <button id="submit-button" type="submit">Find me food</button>
-        </form>
-
-        <p class="helper-text">
-          This version uses Google Places on the backend so the results come from real place search data.
-        </p>
-      </section>
-
-      <section class="card result-card">
-        <div class="results-header">
-          <h2>Recommendations</h2>
-          <button id="clear-button" type="button" class="secondary-button">Clear</button>
         </div>
 
-        <div id="status" class="status-box info">
-          Pick your filters and tap <strong>Find me food</strong>.
+        <div class="hero-card">
+          <p class="hero-card-label">Tonight's shortcut</p>
+          <div class="hero-card-stack">
+            <span class="mini-pill">Cheap</span>
+            <span class="mini-pill">Casual</span>
+            <span class="mini-pill">Japanese</span>
+          </div>
+          <p class="hero-card-text">
+            Perfect when you know the feeling but not the exact restaurant.
+          </p>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel filter-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Filters</p>
+              <h2>Build your food mood</h2>
+            </div>
+            <button id="resetButton" class="ghost-button" type="button">Reset</button>
+          </div>
+
+          <form id="foodForm" class="filter-grid">
+            <label class="field">
+              <span>Location</span>
+              <select id="location" required>
+                <option value="">Choose an area</option>
+                <option value="Buona Vista">Buona Vista</option>
+                <option value="Holland Village">Holland Village</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Budget</span>
+              <select id="budget" required>
+                <option value="">Choose a budget</option>
+                <option value="cheap">Cheap</option>
+                <option value="mid-range">Mid-range</option>
+                <option value="treat yourself">Treat yourself</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Cuisine</span>
+              <select id="cuisine" required>
+                <option value="">Choose a cuisine</option>
+                <option value="any">Any</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Korean">Korean</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Western">Western</option>
+                <option value="Cafe">Cafe</option>
+                <option value="Local">Local</option>
+                <option value="Indian">Indian</option>
+                <option value="Thai">Thai</option>
+                <option value="Vietnamese">Vietnamese</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Mood</span>
+              <select id="mood" required>
+                <option value="">Choose a mood</option>
+                <option value="casual">Casual</option>
+                <option value="cozy">Cozy</option>
+                <option value="chill">Chill</option>
+                <option value="date night">Date night</option>
+                <option value="comfort food">Comfort food</option>
+                <option value="quick bite">Quick bite</option>
+              </select>
+            </label>
+
+            <button id="searchButton" class="primary-button" type="submit">
+              <span class="button-text">Find me food</span>
+              <span class="button-icon">→</span>
+            </button>
+          </form>
+
+          <div class="selection-summary" id="selectionSummary">
+            <p class="selection-summary-title">Current vibe</p>
+            <div id="summaryChips" class="summary-chips">
+              <span class="summary-empty">No filters selected yet.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-header panel-header-tight">
+            <div>
+              <p class="section-label">Results</p>
+              <h2>Your shortlist</h2>
+            </div>
+            <span id="resultCount" class="result-count">0 places</span>
+          </div>
+
+          <div id="statusBox" class="status-box info">
+            Choose your filters and click <strong>Find me food</strong>.
+          </div>
+
+          <div id="loadingState" class="loading-state hidden" aria-hidden="true">
+            <div class="spinner"></div>
+            <p>Looking for good options near you...</p>
+          </div>
+
+          <div id="results" class="results-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="resultCardTemplate">
+      <article class="result-card">
+        <div class="result-card-top">
+          <div>
+            <p class="result-index"></p>
+            <h3 class="result-name"></h3>
+          </div>
+          <span class="rating-badge hidden"></span>
         </div>
 
-        <div id="results" class="results-grid" aria-live="polite"></div>
-      </section>
-    </main>
-  </div>
+        <p class="result-address"></p>
+        <p class="result-description"></p>
 
-  <template id="restaurant-card-template">
-    <article class="restaurant-card">
-      <div class="restaurant-top-row">
-        <h3 class="restaurant-name"></h3>
-        <span class="restaurant-rank"></span>
-      </div>
-      <p class="restaurant-address"></p>
-      <div class="restaurant-meta"></div>
-      <p class="restaurant-note"></p>
-      <div class="restaurant-actions">
-        <a class="map-link" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-      </div>
-    </article>
-  </template>
+        <div class="result-meta"></div>
 
-  <script src="script.js"></script>
-</body>
+        <div class="result-actions">
+          <a class="maps-link" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
 </html>
